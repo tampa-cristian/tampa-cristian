@@ -1,76 +1,69 @@
 <div align="center">
 
-# 📦 Cristian `v28.0.0`
+# <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/package.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/package.svg?color=%239A5B00" width="34" height="34" align="center" alt=""></picture></sup>&#8201; Cristian `v28.0.0`
 
 **Frontend Tech Lead · React · TypeScript · Edge** <br/>
 *Stable release. Battle-tested in 30+ markets.* <br/>
-*Ships with sensible defaults.*
+*Ships with sensible defaults and a few undocumented features.*
 
-<img src="https://img.shields.io/badge/Build-Passing-22C55E?style=flat-square" />
-<img src="https://img.shields.io/badge/Coverage-70%25_of_the_team's_unit_tests-3B82F6?style=flat-square" />
-<img src="https://img.shields.io/badge/Uptime-8%2B_years-8B5CF6?style=flat-square" />
-<img src="https://img.shields.io/badge/Region-Malmö,_SE-006AA7?style=flat-square" />
-<img src="https://komarev.com/ghpvc/?username=tampa-cristian&label=Downloads&color=0e75b6&style=flat-square" />
-<br/><br/>
-<img src="https://skillicons.dev/icons?i=react,ts,nextjs,nodejs,tailwind,threejs,vite,cloudflare,gcp,docker,postgres,redis,jest,figma&perline=14" />
+<img src="https://img.shields.io/badge/Build-Passing_(on_my_machine)-22C55E?style=flat-square" alt="Build: passing (on my machine)" />
+<img src="https://img.shields.io/badge/Coverage-70%25_of_the_team's_unit_tests-3B82F6?style=flat-square" alt="Coverage: 70% of the team's unit tests" />
+<img src="https://img.shields.io/badge/Uptime-8%2B_years-8B5CF6?style=flat-square" alt="Uptime: 8+ years" />
+<img src="https://img.shields.io/badge/Region-Malmö,_SE-006AA7?style=flat-square" alt="Region: Malmö, SE" />
+<img src="https://komarev.com/ghpvc/?username=tampa-cristian&label=Downloads&color=0e75b6&style=flat-square" alt="Downloads" />
 <br/><br/>
 <img height="165em" src="https://streak-stats.demolab.com?user=tampa-cristian&theme=tokyonight&hide_border=true&border_radius=12&date_format=j%20M%5B%20Y%5D" alt="GitHub Streak" />
 
 </div>
 
-### 📖 README
+### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/terminal-2.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/terminal-2.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; README
 
-A software engineer building platforms that stay fast under pressure, and a tech lead who loves seeing engineering work turn into measurable business impact. I've spent 8+ years making browsers behave and web applications scale without catching fire, mostly with React and TypeScript.
+A software engineer building platforms that stay fast under pressure, and a tech lead who loves turning engineering work into numbers that make finance smile. I make browsers behave and web applications scale without catching fire. It all started with jQuery. We don't talk about jQuery anymore.
 
-Most recently, Frontend Tech Lead for IKEA's in-store coworker apps. Currently freelancing, building my own SaaS, and exploring how LLMs and agents work under the hood (and occasionally questioning my life choices).
+Most recently, Frontend Tech Lead for IKEA's in-store coworker apps, where around 85 product teams relied on our code. Some assembly required, no leftover screws in production. Currently freelancing, building my own SaaS, and exploring how LLMs and agents work under the hood (and sometimes questioning my life choices).
 
 Strong believer in clean code and good developer experience, and mostly convinced we should have more of both.
 <br/>Never deploy on a Friday.
 
-```bash
-$ npx cristian --help
+### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/certificate.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/certificate.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Certifications
 
-  --lead        Lead a frontend team without the drama
-  --architect   Monorepos, micro-frontends, edge infrastructure
-  --debug       Blame the cache. Then actually fix it.
-  --ship        Ship confidently. Panic responsibly.
-```
+- **Leadership Principles** · Harvard Business School Online · 2025<br/>
+  <sub>Looks great next to my console.log collection.</sub>
 
-### 🏅 Certifications
-
-- **Leadership Principles** · Harvard Business School Online · 2025 · [verify ↗](https://online.hbs.edu/verify-certificate?dvid=CF4RN2A8)
-
-### 📝 Changelog
+### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/history.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/history.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Changelog
 
 #### Features
-- **Multi-session carts** for store staff in 30+ markets: **+13% revenue**, **+8% productivity**
-- **China launch** on Alibaba Cloud: **36% store adoption** in year one, **€300M order intake**
-- **Edge router** on Cloudflare Workers handling auth, caching, security headers and ESI micro-frontends
-- **~1,300 interactive learning games** in Three.js, adopted by Romania's Ministry of Education
+- **Multi-session carts** in hundreds of IKEA stores: **+13% revenue**, **+8% productivity** where adopted.
+- **China launch** on Alibaba Cloud: **36% store adoption** in year one, **€300M order intake**.
+- **Edge router** on Cloudflare Workers handling auth, caching, security headers and ESI micro-frontends.
+- **~380 of 1,300 interactive learning games** in Three.js, adopted by Romania's Ministry of Education.
+- **[Agent Forge](https://github.com/frostlogic-ab/agent-forge)**, FrostLogic's framework for AI agents: set the direction, guided the design. My commits were mostly opinions.
 
 #### Performance
-- **CDN spend:** €160K → under €8K per month, zero downtime
-- **Largest Contentful Paint −60%**, main bundle **−30%**, Core Web Vitals budgets enforced in CI
+- **CDN and infrastructure spend:** €160K → under €8K per month, zero downtime. My favourite diffs are all deletions.
+- **Largest Contentful Paint −60%**, main bundle **−30%**, Core Web Vitals budgets enforced in CI.
+- **CI build time:** 32 → 9 minutes. "It's still building" is no longer a valid excuse.
 
 #### Team
-- Built and led **6 engineers** with **0 attrition** over two years (plus a few promotions)
+- Led **6 engineers** with **0 attrition**, hired **3** and coached **1** to a promotion. The doors were never locked, I promise.
 
-### 🧩 Dependencies
+### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/packages.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/packages.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Dependencies
 
 ```json
 {
-  "frontend": ["React.js", "TypeScript", "Next.js", "Redux", "Zustand", "React Query", "Tailwind", "Sass"],
+  "frontend": ["React.js", "Angular", "TypeScript", "Next.js", "Redux", "Zustand", "React Query", "Tailwind", "Sass"],
   "motion":   ["Three.js", "WebGL", "Framer Motion", "GSAP"],
   "tooling":  ["Vite", "Webpack", "Turborepo", "Storybook", "ESLint", "Prettier", "Biome.js"],
-  "backend":  ["Node.js", "Express", "REST", "WebSockets", "PHP"],
+  "backend":  ["Node.js", "Express", "REST", "GraphQL", "WebSockets", "PHP"],
   "data":     ["PostgreSQL", "MySQL", "Redis", "Supabase"],
-  "edge":     ["Cloudflare", "Fastly", "Google Cloud Platform", "Alibaba Cloud", "Vercel", "Fastly"],
+  "cloud":    ["Cloudflare", "Fastly", "Google Cloud Platform", "Azure", "Alibaba Cloud", "Vercel"],
   "devops":   ["Docker", "Terraform", "GitHub Actions"],
   "testing":  ["Vitest", "Jest", "Testing Library", "Playwright", "Cypress", "MSW", "Lighthouse"],
   "observe":  ["Sentry", "Grafana"],
   "commerce": ["Shopify", "WooCommerce", "WordPress", "Stripe"],
   "design":   ["Figma", "Photoshop"],
-  "copilots": ["Claude Code", "Codex", "GitHub Copilot"]
+  "copilots": ["Claude Code", "Cursor", "Codex", "GitHub Copilot"],
+  "peer":     ["patience", "sense of humour", "clear requirements (optional, apparently)"]
 }
 ```
 
@@ -78,28 +71,28 @@ $ npx cristian --help
 
 <img alt="GitHub contributions" src="https://raw.githubusercontent.com/tampa-cristian/tampa-cristian/main/profile-3d-contrib/profile-gitblock.svg" />
 
-<sub>⚠️ Most commits live in private enterprise repos. Public activity may appear lower than actual.</sub>
+<sub><sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/alert-triangle.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/alert-triangle.svg?color=%239A5B00" width="14" height="14" align="center" alt=""></picture></sup>&nbsp; Most commits live in private enterprise repos. They have a rich social life, just not here.</sub>
 
 </div>
 
-### 🐛 Known Issues
+### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/bug.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/bug.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Known Issues
 
 - Will politely suggest renaming your variables.
-- Swedish support is in **beta** (patch in progress via SFI).
+- Says "quick question", opens a C4 diagram.
+- Reviews pull requests written by AI, so technically also a tech lead for **robots**.
+- Swedish support is in **beta** (patch in progress via SFI). Skånska is on the roadmap, no ETA.
 - Falls down **tech rabbit holes** for fun (yes, release notes count as bedtime reading).
 
-### 🔋 Background Processes
+### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/activity.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/activity.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Background Processes
 
-- ♟️ Across a **chess** board, slowly losing rating points with style.
-- 🏋️ At the **gym** or out for a **run**, pretending it's about fitness (it's mostly about stress).
-- 🏂 Carving turns **snowboarding** when the mountain calls (it calls often).
-- 🏸 Playing **football**, **volleyball** or **pool** with whoever's around.
-- 🏎️ Watching **F1**, pretending I understand tyre strategy while yelling at the TV.
-- 🍳 In the **kitchen**: half hobby, half therapy, occasionally edible.
+- <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/chess-knight.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/chess-knight.svg?color=%239A5B00" width="20" height="20" align="center" alt=""></picture></sup>&nbsp; Across a **chess** board, slowly losing rating points with style.
+- <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/run.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/run.svg?color=%239A5B00" width="20" height="20" align="center" alt=""></picture></sup>&nbsp; At the **gym** or out for a **run**, officially for fitness, unofficially for stress.
+- <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/snowboarding.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/snowboarding.svg?color=%239A5B00" width="20" height="20" align="center" alt=""></picture></sup>&nbsp; Carving turns **snowboarding** when the mountain calls (it calls often).
+- <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/ball-football.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/ball-football.svg?color=%239A5B00" width="20" height="20" align="center" alt=""></picture></sup>&nbsp; Playing **football**, **volleyball** or **pool** with whoever's around.
+- <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/uix/formula-car.svg?color=%23E3A550"><img src="https://api.iconify.design/uix/formula-car.svg?color=%239A5B00" width="20" height="20" align="center" alt=""></picture></sup>&nbsp; Watching **F1**, pretending I understand Ferrari's strategy while yelling at the TV.
+- <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/chef-hat.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/chef-hat.svg?color=%239A5B00" width="20" height="20" align="center" alt=""></picture></sup>&nbsp; In the **kitchen**: half hobby, half therapy, occasionally edible.
 
-### 🤝 Contributing
-
-Issues, ideas and collaborations welcome.
+### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/git-pull-request.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/git-pull-request.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Contributing
 
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tampacristianw@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/cristian-alexandru-tampa)
