@@ -30,6 +30,42 @@ Strong believer in clean code and good developer experience, and mostly convince
 - **Leadership Principles** · Harvard Business School Online · 2025<br/>
   <sub>Looks great next to my console.log collection.</sub>
 
+### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/packages.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/packages.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Dependencies
+
+```json
+{
+  "languages": ["TypeScript", "JavaScript", "SQL", "PHP"],
+  "frontend":  ["React", "Next.js", "Angular", "Server Components"],
+  "rendering": ["SSR", "SSG", "Code splitting", "Edge Side Includes"],
+  "state":     ["Redux Toolkit", "Zustand", "React Query"],
+  "forms":     ["React Hook Form"],
+  "styling":   ["HTML", "CSS", "Sass", "Tailwind CSS", "Responsive design"],
+  "ui":        ["shadcn/ui", "Radix UI", "Mantine", "Storybook"],
+  "design":    ["Figma", "Photoshop", "Design systems", "Design tokens"],
+  "motion":    ["Three.js", "WebGL", "Framer Motion", "GSAP"],
+  "structure": ["Frontend architecture", "Micro-frontends", "C4 diagrams"],
+  "monorepo":  ["Monorepos", "Turborepo"],
+  "speed":     ["Web performance", "Core Web Vitals", "Lighthouse"],
+  "reach":     ["WCAG", "ARIA", "axe-core", "SEO", "i18n"],
+  "backend":   ["Node.js", "Express", "REST", "GraphQL", "WebSockets"],
+  "data":      ["PostgreSQL", "MySQL", "Redis", "Supabase"],
+  "cloud":     ["Google Cloud", "Azure", "Alibaba Cloud", "Vercel"],
+  "edge":      ["Cloudflare Workers", "Fastly", "CDN"],
+  "devops":    ["Docker", "Terraform", "GitHub Actions", "CI/CD"],
+  "observe":   ["Sentry", "Grafana"],
+  "testing":   ["Vitest", "Jest", "React Testing Library", "MSW"],
+  "e2e":       ["Playwright", "Cypress"],
+  "tooling":   ["Vite", "Webpack", "ESLint", "Prettier", "Biome"],
+  "teamwork":  ["Git", "Jira", "Scrum"],
+  "copilots":  ["Claude Code", "Cursor", "Codex", "GitHub Copilot"],
+  "ai":        ["AI agents", "MCP servers", "LLM APIs"],
+  "agents":    ["Multi-agent workflows", "Custom skills and hooks"],
+  "commerce":  ["Shopify", "WooCommerce", "WordPress", "Stripe"],
+  "peer":      ["patience", "sense of humour"],
+  "optional":  ["clear requirements (apparently)"]
+}
+```
+
 ### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/history.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/history.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Changelog
 
 #### Features
@@ -47,27 +83,8 @@ Strong believer in clean code and good developer experience, and mostly convince
 #### Team
 - Led **6 engineers** with **0 attrition**, hired **3** and coached **1** to a promotion. The doors were never locked, I promise.
 
-### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/packages.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/packages.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Dependencies
-
-```json
-{
-  "frontend": ["React.js", "Angular", "TypeScript", "Next.js", "Redux", "Zustand", "React Query", "Tailwind", "Sass"],
-  "motion":   ["Three.js", "WebGL", "Framer Motion", "GSAP"],
-  "tooling":  ["Vite", "Webpack", "Turborepo", "Storybook", "ESLint", "Prettier", "Biome.js"],
-  "backend":  ["Node.js", "Express", "REST", "GraphQL", "WebSockets", "PHP"],
-  "data":     ["PostgreSQL", "MySQL", "Redis", "Supabase"],
-  "cloud":    ["Cloudflare", "Fastly", "Google Cloud Platform", "Azure", "Alibaba Cloud", "Vercel"],
-  "devops":   ["Docker", "Terraform", "GitHub Actions"],
-  "testing":  ["Vitest", "Jest", "Testing Library", "Playwright", "Cypress", "MSW", "Lighthouse"],
-  "observe":  ["Sentry", "Grafana"],
-  "commerce": ["Shopify", "WooCommerce", "WordPress", "Stripe"],
-  "design":   ["Figma", "Photoshop"],
-  "copilots": ["Claude Code", "Cursor", "Codex", "GitHub Copilot"],
-  "peer":     ["patience", "sense of humour", "clear requirements (optional, apparently)"]
-}
-```
-
 <div align="center">
+</br></br>
 
 <img alt="GitHub contributions" src="https://raw.githubusercontent.com/tampa-cristian/tampa-cristian/main/profile-3d-contrib/profile-gitblock.svg" />
 
@@ -95,7 +112,7 @@ Strong believer in clean code and good developer experience, and mostly convince
 ### <sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/git-pull-request.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/git-pull-request.svg?color=%239A5B00" width="22" height="22" align="center" alt=""></picture></sup>&nbsp; Contributing
 
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tampacristianw@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/cristian-alexandru-tampa)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTQuOTggMy41YTIuNSAyLjUgMCAxIDEgMCA1IDIuNSAyLjUgMCAwIDEgMC01ek0zIDkuNzVoNFYyMUgzek05LjUgOS43NWgzLjh2MS42Yy42LTEgMS45LTEuOSAzLjctMS45IDMuNiAwIDQuNSAyLjIgNC41IDUuNFYyMWgtNHYtNS41YzAtMS40LS4yLTIuOC0xLjktMi44LTEuOCAwLTIuMSAxLjQtMi4xIDIuOFYyMWgtNHoiLz48L3N2Zz4%3D)](https://www.linkedin.com/in/cristian-alexandru-tampa)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/tampacristianw)
 <br/>
 <sub>Licensed under MIT: Malmö, Innovation & TypeScript.</sub>
