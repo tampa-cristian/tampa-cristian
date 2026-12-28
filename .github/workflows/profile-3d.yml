@@ -1,28 +1,194 @@
-name: Github Profile 3D Contributions
+name: GitHub Profile 3D Contributions
 
 on:
   schedule:
-    - cron: "0 23 * * *"
+    - cron: "30 23 * * *"
+      timezone: "Europe/Stockholm"
   workflow_dispatch:
 
-permissions:
-  contents: write
+concurrency:
+  group: profile-3d
+  cancel-in-progress: false
 
 jobs:
-  build:
+  draw:
+    name: Draw the graph
     runs-on: ubuntu-latest
-    name: Generate 3D Contributions
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v5
-      - uses: yoshi389111/github-profile-3d-contrib@latest
+      - name: Write colors
+        run: |
+          python3 - <<'PY'
+          import json, os
+          STUD = "0 0 01c001c0 06300630 0a080a08 12081208 11041104 11841184 12c412c4 0d780d78 0aa80aa8 07500750 01e001e0 0 0 0".split()
+          SIDE = {"width": 32, "bitmap": ["0"] * 15 + ["aaaaaaaa"]}
+          def theme(text, muted, tops, studs):
+              return {
+                  "type": "bitmap", "growingAnimation": True, "backgroundColor": "transparent",
+                  "foregroundColor": text, "strongColor": text, "weakColor": muted, "radarColor": tops[1],
+                  "contribPatterns": [
+                      {"top": {"width": 32, "bitmap": STUD, "backgroundColor": t, "foregroundColor": s}, "left": SIDE, "right": SIDE}
+                      for t, s in zip(tops, studs)
+                  ],
+              }
+          light = theme("#1f2328", "#59636e",
+                        ["#f8f8f8", "#3dc249", "#514dff", "#ffcc00", "#ff002b"],
+                        ["#aaaaaa", "#0c270f", "#030052", "#4d3d00", "#4d000d"])
+          light["darkMode"] = theme("#f0f6fc", "#9198a1",
+                                    ["#20262f", "#3dc249", "#6f6cff", "#ffcc00", "#ff2447"],
+                                    ["#3d4654", "#0c270f", "#030052", "#4d3d00", "#4d000d"])
+          light["fileName"] = "profile-gitblock.svg"
+          with open(os.environ["RUNNER_TEMP"] + "/3d-settings.json", "w") as file:
+              json.dump(light, file)
+          PY
+
+      - uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
-      - name: Commit & Push
+          SETTING_JSON: ${{ runner.temp }}/3d-settings.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: graph
+          path: profile-3d-contrib/profile-gitblock.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Finish and publish
+    needs: draw
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: graph
+          path: ${{ runner.temp }}/graph
+
+      - name: Finish the graph
+        env:
+          LANGUAGES_TOKEN: ${{ secrets.PROFILE_3D_TOKEN }}
         run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git add -A .
-          if git commit -m "upgrade(packages): auto generate 3D graph "; then
-            git push
+          python3 - <<'PY'
+          import json, math, os, re, time, urllib.request
+          import xml.etree.ElementTree as ET
+          SOURCE = os.environ["RUNNER_TEMP"] + "/graph/profile-gitblock.svg"
+          TARGET = "profile-3d-contrib/profile-gitblock.svg"
+          NS = "http://www.w3.org/2000/svg"
+          API = os.environ.get("GITHUB_API_URL", "https://api.github.com")
+          TOKEN = os.environ["LANGUAGES_TOKEN"].strip()
+          # GitHub's own language colors, v9.8.2.
+          COLORS = "https://raw.githubusercontent.com/github-linguist/linguist/ebda35ed17a8c60935e25f0a9845507b1417e479/lib/linguist/languages.yml"
+          IGNORED = set()  # languages to leave out, for example {"HTML", "Shell"}
+          ALLOWED = {"svg", "style", "defs", "pattern", "g", "rect", "line", "path", "polygon",
+                     "text", "title", "animate", "animateTransform"}
+
+          def fetch(url, token=None):
+              request = urllib.request.Request(url)
+              if token:
+                  # "Unredirected" keeps the token from following a redirect to another site.
+                  request.add_unredirected_header("Authorization", "Bearer " + token)
+              for wait in (5, 20, None):
+                  try:
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          return response.read().decode()
+                  except OSError as error:
+                      if wait is None or getattr(error, "code", 500) < 500:
+                          raise
+                  time.sleep(wait)
+
+          def languages():
+              if not re.fullmatch(r"\w+", TOKEN, re.A):
+                  raise ValueError
+              totals, page = {}, 1
+              while repos := json.loads(fetch(f"{API}/user/repos?affiliation=owner&per_page=100&page={page}", TOKEN)):
+                  for repo in repos:
+                      if not repo["fork"]:
+                          for name, size in json.loads(fetch(f"{API}/repos/{repo['full_name']}/languages", TOKEN)).items():
+                              if name not in IGNORED:
+                                  totals[name] = totals.get(name, 0) + size
+                  page += 1
+              ranked = sorted(totals.items(), key=lambda item: -item[1])
+              every = sum(totals.values())
+              top = [item for item in ranked[:5] if item[1] >= every * 0.01]
+              rest = every - sum(size for _, size in top)
+              colors = dict(re.findall(r'^(\S[^\n]*):\n(?:  [^\n]*\n)*?  color: "(#\w+)"', fetch(COLORS), re.M))
+              slices = [(name, colors.get(name, "#8b949e"), size) for name, size in top]
+              return slices + ([("other", "#8b949e", rest)] if rest else [])
+
+          # The image comes from third-party code, so only plain drawing elements get through.
+          with open(SOURCE, encoding="utf-8") as file:
+              source = file.read()
+          if "<!DOCTYPE" in source or "<!ENTITY" in source:
+              raise SystemExit("Unexpected content in the image, nothing was published.")
+          root = ET.fromstring(source)
+          for node in root.iter():
+              if node.tag.removeprefix(f"{{{NS}}}") not in ALLOWED or any(k.startswith("on") or "href" in k for k in node.attrib):
+                  raise SystemExit("Unexpected content in the image, nothing was published.")
+
+          groups = root.findall(f"{{{NS}}}g")
+          total = groups[-1].findtext(f"{{{NS}}}text", "") if groups else ""
+          if len(groups) < 3 or not re.fullmatch(r"[\d,.]+", total):
+              raise SystemExit("The image has a new layout, nothing was published.")
+          for group in groups[1:]:
+              root.remove(group)
+          root.set("viewBox", "0 90 1280 760")
+          root.set("height", "760")
+
+          def add(parent, tag, text=None, **attributes):
+              node = ET.SubElement(parent, f"{{{NS}}}{tag}", {k.replace("_", "-"): str(v) for k, v in attributes.items()})
+              node.text = text
+              return node
+
+          add(root, "text", total, x=1240, y=190, text_anchor="end", font_size="76px", font_weight="bold", **{"class": "fill-strong"})
+          add(root, "text", "contributions, brick by brick", x=1240, y=228, text_anchor="end", font_size="26px", **{"class": "fill-weak"})
+
+          slices = []
+          if TOKEN:
+              try:
+                  slices = languages()
+              except Exception as error:
+                  # Logs of a public repo are public, so only the kind of error is printed.
+                  reason = getattr(error, "code", type(error).__name__)
+                  print(f"::warning::Donut skipped, the languages could not be read ({reason}). Check PROFILE_3D_TOKEN.")
+          every = sum(size for *_, size in slices)
+          if every:
+              donut = add(root, "g", transform="translate(170, 650)")
+              radius, width = 91, 52
+              around, turned = 2 * math.pi * radius, 0
+              for row, (name, color, size) in enumerate(slices):
+                  share = size / every
+                  add(donut, "circle", r=radius, fill="none", stroke=color, stroke_width=width,
+                      stroke_dasharray=f"{share * around:.2f} {around:.2f}", transform=f"rotate({turned * 360 - 90:.2f})")
+                  y = (row - (len(slices) - 1) / 2) * 32.5
+                  add(donut, "rect", x=143, y=f"{y - 11:.1f}", width=22, height=22, fill=color)
+                  add(donut, "text", name, x=172, y=f"{y + 7.5:.1f}", font_size="21.7px", **{"class": "fill-fg"})
+                  turned += share
+
+          ET.register_namespace("", NS)
+          os.makedirs(os.path.dirname(TARGET), exist_ok=True)
+          ET.ElementTree(root).write(TARGET, encoding="utf-8")
+          PY
+
+      - name: Commit and push
+        run: |
+          find profile-3d-contrib -type f ! -name profile-gitblock.svg -delete
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A profile-3d-contrib
+          if git diff --cached --quiet; then
+            echo "The graph has not changed."
+            exit 0
           fi
+          git commit -m "chore(profile): refresh 3D graph"
+          git pull --rebase
+          git push
