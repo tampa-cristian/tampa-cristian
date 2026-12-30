@@ -1,0 +1,127 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "assist": {
+    "actions": {
+      "source": {
+        "useSortedKeys": "on",
+        "useSortedPackageJson": "on"
+      }
+    },
+    "enabled": true
+  },
+  "files": { "includes": ["**", "!!profile"], "maxSize": 1048576 },
+  "formatter": {
+    "attributePosition": "multiline",
+    "bracketSameLine": false,
+    "bracketSpacing": true,
+    "delimiterSpacing": false,
+    "enabled": true,
+    "expand": "auto",
+    "formatWithErrors": true,
+    "indentStyle": "space",
+    "indentWidth": 4,
+    "lineEnding": "lf",
+    "lineWidth": 120,
+    "trailingNewline": true
+  },
+  "html": {
+    "formatter": { "enabled": true, "selfCloseVoidElements": "never", "whitespaceSensitivity": "css" }
+  },
+  "json": {
+    "assist": { "enabled": true },
+    "formatter": {
+      "bracketSpacing": true,
+      "enabled": true,
+      "indentStyle": "space",
+      "indentWidth": 2,
+      "lineEnding": "lf",
+      "lineWidth": 120,
+      "trailingCommas": "none"
+    },
+    "linter": { "enabled": true },
+    "parser": {
+      "allowComments": false,
+      "allowTrailingCommas": false
+    }
+  },
+  "linter": {
+    "domains": { "github": "all" },
+    "enabled": true,
+    "rules": {
+      "nursery": {
+        "noDuplicateMapKeys": "error",
+        "noJsonUnsafeValues": "error",
+        "noRestrictedDependencies": "error",
+        "noYamlBooleanKeys": "error",
+        "noYamlEmptyMapKeys": "error",
+        "noYamlEmptyMapValues": "error",
+        "noYamlEmptySequenceEntries": "error",
+        "useConsistentHeadingLevel": "off",
+        "useConsistentObjectKeys": {
+          "level": "error",
+          "options": { "form": "NFC" }
+        },
+        "useConsistentUnicodeBom": {
+          "level": "error",
+          "options": { "bom": "never" }
+        },
+        "useFencedCodeLanguage": {
+          "level": "error",
+          "options": { "languageOnly": true }
+        },
+        "useGithubActionsWorkflowJobName": "error",
+        "useGithubActionsWorkflowName": "error",
+        "useGithubActionsWorkflowStepName": "error",
+        "usePackageJsonCpu": "error",
+        "usePackageJsonEngines": "error",
+        "usePackageJsonValidCpu": "error",
+        "usePackageJsonValidEngines": "error",
+        "usePackageJsonValidLicense": "error"
+      },
+      "preset": "recommended",
+      "style": {
+        "noTopLevelLiterals": "error"
+      },
+      "suspicious": {
+        "noBiomeFirstException": "error",
+        "noDuplicateDependencies": "error",
+        "noDuplicateObjectKeys": "error",
+        "noEmptyObjectKeys": "error",
+        "noEmptySource": {
+          "level": "error",
+          "options": { "allowComments": false }
+        },
+        "noQuickfixBiome": "error",
+        "noUntrustedLicenses": {
+          "level": "error",
+          "options": { "requireOsiApproved": true }
+        },
+        "useBiomeIgnoreFolder": "error"
+      }
+    }
+  },
+  "markdown": {
+    "analyzeEmbeds": false,
+    "formatter": { "enabled": true, "formatEmbeds": true, "indentWidth": 2, "lineWidth": 120, "proseWrap": "always" },
+    "linter": { "enabled": true },
+    "parser": { "gfm": true }
+  },
+  "overrides": [
+    {
+      "assist": { "actions": { "source": { "useSortedKeys": "off" } } },
+      "includes": ["**/package.json"],
+      "json": { "formatter": { "expand": "always" } }
+    }
+  ],
+  "root": true,
+  "vcs": {
+    "clientKind": "git",
+    "defaultBranch": "main",
+    "enabled": true,
+    "useIgnoreFile": true
+  },
+  "yaml": {
+    "formatter": { "enabled": true, "indentWidth": 2, "lineWidth": 120, "quoteStyle": "double" },
+    "linter": { "enabled": true }
+  }
+}
