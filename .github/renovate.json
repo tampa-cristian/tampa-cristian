@@ -1,0 +1,92 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "automerge": false,
+  "branchPrefix": "upgrade/",
+  "configMigration": true,
+  "configWarningReuseIssue": true,
+  "dependencyDashboard": {
+    "enabled": true,
+    "osvVulnerabilitySummary": "all",
+    "pinned": true
+  },
+  "enabledManagers": ["github-actions", "npm", "nvm"],
+  "extends": [
+    "workarounds:all",
+    "replacements:all",
+    "abandonments:recommended",
+    "mergeConfidence:age-confidence-badges",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "ignoreUnstable": true,
+  "internalChecksFilter": "strict",
+  "labels": ["dependencies", "upgrade"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "minimumReleaseAge": "3 days",
+    "schedule": ["* 0-7 1-7 * 1"]
+  },
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "packageRules": [
+    {
+      "groupName": "non-major dependencies",
+      "matchManagers": ["github-actions", "npm", "nvm"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "groupName": "major dependencies",
+      "matchManagers": ["github-actions", "npm", "nvm"],
+      "matchUpdateTypes": ["major"]
+    },
+    {
+      "matchManagers": ["npm", "nvm"],
+      "matchUpdateTypes": ["patch"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "matchManagers": ["npm", "nvm"],
+      "matchUpdateTypes": ["minor"],
+      "minimumReleaseAge": "5 days"
+    },
+    {
+      "addLabels": ["breaking"],
+      "dependencyDashboardApproval": true,
+      "matchUpdateTypes": ["major"]
+    },
+    {
+      "addLabels": ["javascript", "npm"],
+      "matchManagers": ["npm"]
+    },
+    {
+      "addLabels": ["javascript"],
+      "matchManagers": ["nvm"]
+    },
+    {
+      "addLabels": ["github"],
+      "matchManagers": ["github-actions"]
+    },
+    {
+      "enabled": false,
+      "matchDepTypes": ["github-runner"]
+    },
+    {
+      "enabled": false,
+      "matchDepTypes": ["engines"]
+    }
+  ],
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
+  "rangeStrategy": "replace",
+  "rebaseWhen": "behind-base-branch",
+  "recreateWhen": "auto",
+  "respectLatest": true,
+  "reviewersFromCodeOwners": true,
+  "schedule": ["* 0-7 1-7 * 1"],
+  "semanticCommitScope": "dependencies",
+  "semanticCommits": "enabled",
+  "semanticCommitType": "upgrade",
+  "separateMajorMinor": true,
+  "timezone": "Europe/Stockholm",
+  "updateNotScheduled": false,
+  "vulnerabilityAlerts": { "enabled": false }
+}

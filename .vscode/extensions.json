@@ -1,0 +1,4 @@
+{
+  "recommendations": ["anthropic.claude-code", "biomejs.biome", "redhat.vscode-yaml"],
+  "unwantedRecommendations": ["esbenp.prettier-vscode"]
+}

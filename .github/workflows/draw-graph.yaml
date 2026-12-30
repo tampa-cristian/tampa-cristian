@@ -1,0 +1,74 @@
+name: Draw profile graph
+
+on:
+  schedule:
+    - cron: "30 23 * * *"
+      timezone: "Europe/Stockholm"
+  workflow_dispatch: null
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  draw:
+    name: Draw graph
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Write colors
+        run: python3 .github/scripts/draw-graph/write-colors.py
+
+      - name: Draw graph
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: ${{ runner.temp }}/graph-settings.json
+
+      - name: Upload graph
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: graph
+          path: profile-3d-contrib/gitblock.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish graph
+    needs: draw
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Download graph
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: graph
+          path: ${{ runner.temp }}/graph
+
+      - name: Finish graph
+        env:
+          LANGUAGES_TOKEN: ${{ secrets.PROFILE_3D_TOKEN }}
+        run: python3 .github/scripts/draw-graph/finish-graph.py
+
+      - name: Publish graph
+        run: bash .github/scripts/draw-graph/publish-graph.sh

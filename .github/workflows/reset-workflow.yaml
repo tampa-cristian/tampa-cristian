@@ -1,0 +1,32 @@
+name: Reset workflow history
+
+on:
+  workflow_dispatch: null
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  reset:
+    name: Delete workflow runs and stored cache
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Reset workflow history
+        run: bash .github/scripts/reset-workflow/reset-workflow.sh
+        env:
+          CURRENT_RUN: ${{ github.run_id }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}

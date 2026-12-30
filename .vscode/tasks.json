@@ -1,0 +1,25 @@
+{
+  "command": "npm",
+  "presentation": {
+    "clear": false,
+    "panel": "shared",
+    "reveal": "always"
+  },
+  "problemMatcher": [],
+  "tasks": [
+    {
+      "args": ["run", "check"],
+      "group": {
+        "isDefault": true,
+        "kind": "build"
+      },
+      "label": "npm run check"
+    },
+    {
+      "args": ["run", "write"],
+      "label": "npm run write"
+    }
+  ],
+  "type": "shell",
+  "version": "2.0.0"
+}
