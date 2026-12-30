@@ -86,7 +86,7 @@ Strong believer in clean code and good developer experience, and mostly convince
 <div align="center">
 </br></br>
 
-<img alt="GitHub contributions" src="https://raw.githubusercontent.com/tampa-cristian/tampa-cristian/main/profile-3d-contrib/profile-gitblock.svg" />
+<img alt="GitHub contributions" src="https://raw.githubusercontent.com/tampa-cristian/tampa-cristian/main/profile/gitblock.svg" />
 
 <sub><sup><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/tabler/alert-triangle.svg?color=%23E3A550"><img src="https://api.iconify.design/tabler/alert-triangle.svg?color=%239A5B00" width="14" height="14" align="center" alt=""></picture></sup>&nbsp; Most commits live in private enterprise repos. They have a rich social life, just not here.</sub>
 
