@@ -46,7 +46,9 @@
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
     ".gitignore": ".gitattributes",
-    "package.json": "package-lock.json, biome.*, .nvmrc"
+    "CODEOWNERS": "CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+    "package.json": "package-lock.json, biome.*, .nvmrc",
+    "README.md": "LICENSE.md"
   },
   "extensions.ignoreRecommendations": false,
   "files.exclude": {
