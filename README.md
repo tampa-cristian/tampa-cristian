@@ -152,4 +152,5 @@ Most commits live in private enterprise repos. They have a rich social life, jus
 
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tampacristianw@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTQuOTggMy41YTIuNSAyLjUgMCAxIDEgMCA1IDIuNSAyLjUgMCAwIDEgMC01ek0zIDkuNzVoNFYyMUgzek05LjUgOS43NWgzLjh2MS42Yy42LTEgMS45LTEuOSAzLjctMS45IDMuNiAwIDQuNSAyLjIgNC41IDUuNFYyMWgtNHYtNS41YzAtMS40LS4yLTIuOC0xLjktMi44LTEuOCAwLTIuMSAxLjQtMi4xIDIuOFYyMWgtNHoiLz48L3N2Zz4%3D)](https://www.linkedin.com/in/cristian-alexandru-tampa)
-<br/><sub>Licensed under MIT: Malmö, Innovation & TypeScript.</sub>
+<br/><sub>Made under MIT: Malmö, Innovation & TypeScript. The actual license is
+[proprietary](https://github.com/tampa-cristian/tampa-cristian/blob/main/LICENSE.md).</sub>
