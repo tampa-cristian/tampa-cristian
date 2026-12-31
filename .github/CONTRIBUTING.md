@@ -10,6 +10,9 @@ graph refresh. This file is the single source of truth for branch, commit and pu
 - Read the code of [conduct](/.github/CODE_OF_CONDUCT.md) and the [security](/.github/SECURITY.md) policy.
 - Set up locally with **npm ci**.
 - Make changes in a dedicated branch and never commit directly to **main**.
+- Sign every commit with a verified
+  [signature](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification),
+  since **main** requires signed commits.
 - Update the relevant documentation or configuration in the same pull request when a change affects them.
 - Comments are rare. Prefer a clearer name, a smaller function or a precise type, and comment only a non-obvious reason
   or behaviour the code can't show.

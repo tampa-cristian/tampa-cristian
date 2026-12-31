@@ -11,9 +11,9 @@ Squash merge is the only merge method, so the pull request title becomes the com
 deleted on merge.
 
 The **main** ruleset requires the jobs of the two check workflows, Validate title and Validate code, to pass on a branch
-that is up to date with **main**. It also blocks force pushes and deleting the branch, and requires a linear history.
-Deploy keys are on its bypass list, so the nightly [graph](#profile-graph) can push directly. The code owner's approval
-is enforced by review, not by the platform.
+that is up to date with **main**. It also blocks force pushes and deleting the branch, and requires signed commits and a
+linear history. Deploy keys are on its bypass list, so the nightly [graph](#profile-graph) can push directly. The code
+owner's approval is enforced by review, not by the platform.
 
 Issues, which the Dependency Dashboard and the config warning need, the dependency graph and Dependabot alerts stay on;
 Dependabot security updates and version updates stay off, since Renovate owns the updates.
