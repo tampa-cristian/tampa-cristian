@@ -34,6 +34,10 @@ checks run on pull requests, and check-lint also runs on every push to **main**.
   from **Run workflow** on the Actions tab with no confirmation. It cancels the other queued and running runs first,
   waits out the API rate limit as it goes, and a run that fails leaves what it didn't delete to the next one.
 
+No workflow audits the dependencies. A lockfile-wide audit fails every pull request, the update that fixes one advisory
+included, as long as any other advisory is open, so known vulnerabilities are tracked by GitHub's Dependabot alerts and
+fixed through Renovate's updates instead, as the [renovate](#renovate) section describes.
+
 ## Profile graph
 
 draw-graph runs on a nightly schedule and from **Run workflow** on the Actions tab, in two jobs:
@@ -55,6 +59,12 @@ The publish job reads two repository secrets:
 The [actions](/.github/actions) directory holds the shared setup: [setup-project](/.github/actions/setup-project) chains
 [setup-node](/.github/actions/setup-node), which installs the Node in the [nvmrc](/.nvmrc), then runs **npm ci
 --ignore-scripts**.
+
+A script longer than one command lives in the [scripts](/.github/scripts) directory, in a folder named after the
+workflow or action that runs it, as a **.sh** file that starts with **set -euo pipefail** or as a **.py** file. That
+workflow or action runs it with `bash .github/scripts/<workflow-or-action>/<name>.sh` or
+`python3 .github/scripts/<workflow-or-action>/<name>.py` from the checked-out repository, passing its inputs as **env**.
+A one-line command, such as **npm run check**, stays inline in **run**.
 
 ## Renovate
 
@@ -102,8 +112,9 @@ behaves:
 - No workflow uses **pull_request_target**, and only the graph's publish job reads repository secrets. It never runs on
   a pull request.
 - Runs for the same pull request share a concurrency group with **cancel-in-progress: true**, and every job declares a
-  **timeout-minutes**. draw-graph and reset-workflow never cancel a run in progress: a second one queues behind the
-  first.
+  **timeout-minutes**. A second reset-workflow dispatch queues behind the first, which either cancels it as a pending
+  run or, when it arrives during the delete phase, leaves the rest of the reset to it. A second draw-graph run waits for
+  the first to finish.
 - Jobs run on a pinned runner image, never **ubuntu-latest**. Renovate leaves the image alone, so it's bumped by hand.
   check-title is the exception: it runs on **ubuntu-slim**, the cheaper single-core runner, which GitHub offers under no
   pinned label. It fits only a short job that needs no checkout or build.
@@ -121,3 +132,14 @@ title    ^(build|ci|docs|feat|fix|upgrade)\((core|profile|dependencies|config)\)
 Only the pull request title is enforced, by check-title. Branch names and commit messages are checked in review.
 Renovate's branches match **branch**, its commit messages are exempt, and its pull request titles match **title**. The
 graph's nightly commit is exempt too, since it has no pull request.
+
+## Known limitations
+
+- The hosted Renovate app runs a release that can trail the newest one, and rejects the whole file over an option it
+  doesn't know yet: it reports the file on the config warning issue and stops until it catches up. The
+  **dependencyDashboard** object needs Renovate 44.233.0 or newer. Check the **renovateVersion** at the top of the app's
+  job log on the Mend portal, and validate a change with that release:
+
+```bash
+npm exec --package=renovate@<renovateVersion> -- renovate-config-validator --strict
+```
