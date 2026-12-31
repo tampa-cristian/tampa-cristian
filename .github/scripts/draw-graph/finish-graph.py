@@ -196,7 +196,7 @@ try:
 except Exception as error:
     slices = []
     reason = getattr(error, "code", type(error).__name__)
-    print(f"::warning::Donut skipped, the languages or their colors could not be read ({reason}). Check PROFILE_3D_TOKEN and COLORS.")
+    print(f"::warning::Donut skipped, the languages or their colors could not be read ({reason}). Check GRAPH_LANGUAGES_TOKEN and COLORS.")
 every = sum(size for *_, size in slices)
 if every:
     drawn = [max(size / every, .025) for *_, size in slices]

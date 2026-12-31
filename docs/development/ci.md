@@ -47,7 +47,7 @@ The publish job reads two repository secrets:
 
 - **GRAPH_DEPLOY_KEY** is the private half of the deploy key, with write access, that pushes the commit. The workflow's
   own token can't bypass the ruleset.
-- **PROFILE_3D_TOKEN** reads the languages of the owner's repositories. When it's rejected, the graph is published
+- **GRAPH_LANGUAGES_TOKEN** reads the languages of the owner's repositories. When it's rejected, the graph is published
   without the donut and the run shows a warning.
 
 ## Composite actions

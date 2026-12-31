@@ -68,7 +68,7 @@ jobs:
 
       - name: Finish graph
         env:
-          LANGUAGES_TOKEN: ${{ secrets.PROFILE_3D_TOKEN }}
+          LANGUAGES_TOKEN: ${{ secrets.GRAPH_LANGUAGES_TOKEN }}
         run: python3 .github/scripts/draw-graph/finish-graph.py
 
       - name: Publish graph
